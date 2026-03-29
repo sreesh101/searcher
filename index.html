@@ -1,0 +1,88 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabdakosh Search</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Sabdakosh Search</h1>
+      <p class="subtitle">Search words, definitions, and metadata from <code>sabdakosh.json</code>.</p>
+
+      <section class="search-sections">
+        <article class="search-card">
+          <h2>Text Search</h2>
+          <input id="text_q" type="text" placeholder="Search words or definitions..." />
+          <select id="text_scope">
+            <option value="all">Word + Definition</option>
+            <option value="word">Word only</option>
+            <option value="definition">Definition only</option>
+          </select>
+          <button id="text_search_btn">Search Text</button>
+        </article>
+
+        <article class="search-card">
+          <h2>Etymology Search</h2>
+          <select id="etymology">
+            <option value="">All etymology origins</option>
+          </select>
+          <button id="etymology_search_btn">Search Etymology</button>
+        </article>
+      </section>
+
+      <section class="controls">
+        <input id="exclude_q" type="text" placeholder="Exclude text..." />
+
+        <select id="grammar">
+          <option value="">All grammar tags</option>
+        </select>
+
+        <select id="has_etymology">
+          <option value="any">Any etymology</option>
+          <option value="yes">Has etymology</option>
+          <option value="no">No etymology</option>
+        </select>
+
+        <input id="min_senses" type="number" min="0" value="0" title="Minimum senses" />
+
+        <select id="sort">
+          <option value="word">Sort: Word</option>
+          <option value="senses">Sort: Senses count</option>
+        </select>
+
+        <select id="order">
+          <option value="asc">Asc</option>
+          <option value="desc">Desc</option>
+        </select>
+
+        <select id="page_size">
+          <option value="10">10 / page</option>
+          <option value="20" selected>20 / page</option>
+          <option value="50">50 / page</option>
+          <option value="100">100 / page</option>
+        </select>
+
+        <button id="reset_btn" class="secondary">Reset</button>
+      </section>
+
+      <section class="meta">
+        <div id="stats"></div>
+        <div id="status"></div>
+      </section>
+
+      <section id="results" class="results"></section>
+
+      <section id="page_index" class="page-index" aria-label="Page index"></section>
+
+      <section class="pager">
+        <button id="prev_btn" class="secondary">Prev</button>
+        <span id="page_label">Page 1</span>
+        <button id="next_btn" class="secondary">Next</button>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
